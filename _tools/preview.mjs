@@ -9,7 +9,7 @@ const types = {
   ".css": "text/css", ".html": "text/html", ".js": "text/javascript",
   ".json": "application/json", ".jpg": "image/jpeg", ".mp4": "video/mp4",
   ".png": "image/png", ".svg": "image/svg+xml", ".txt": "text/plain",
-  ".vtt": "text/vtt", ".webm": "video/webm", ".webp": "image/webp",
+  ".vtt": "text/vtt", ".webm": "video/webm", ".webp": "image/webp", ".xml": "application/xml",
 };
 const escape = (value) => value.replace(/[&<>"']/g, (char) => ({
   "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
@@ -43,7 +43,7 @@ function renderIndex(paths) {
       .join("");
     return `<section id="${group}"><h2>${group}</h2><ul>${links}</ul></section>`;
   }).join("");
-  return `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Content files</title><link rel="stylesheet" href="styles.css?v=5"><script src="archive-images.js?v=2" defer></script><main class="sheet raw-content"><p><a href="garden.html">Garden</a> · <a href="cabinet.html#clips">Finds · clips</a></p><header class="room-heading"><h1>Content files</h1><figure class="archive-plate" data-archive-plate>  <img src="images/archive/crystals.jpg" width="782" height="1000" alt="Individual snow crystals photographed against dark ground.">  <figcaption class="label"><a href="image-sources.html#crystals" data-archive-credit aria-label="Image source for Snow Crystals">source</a></figcaption></figure></header>${sections}<footer class="site-footer"><p>jasmin was here</p></footer></main></html>`;
+  return `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Content files</title><link rel="stylesheet" href="styles.css?v=6"><script src="archive-images.js?v=2" defer></script><main class="sheet raw-content"><p><a href="garden.html">Garden</a> · <a href="cabinet.html#clips">Finds · clips</a></p><header class="room-heading"><h1>Content files</h1><figure class="archive-plate" data-archive-plate>  <img src="images/archive/crystals.jpg" width="782" height="1000" alt="Individual snow crystals photographed against dark ground.">  <figcaption class="label"><a href="image-sources.html#crystals" data-archive-credit aria-label="Image source for Snow Crystals">source</a></figcaption></figure></header>${sections}<footer class="site-footer"><p>jasmin was here</p></footer></main></html>`;
 }
 
 export function createPreview(source = root) {

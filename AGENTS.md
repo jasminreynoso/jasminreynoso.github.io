@@ -12,4 +12,5 @@ This is Jasmin Reynoso’s personal GitHub Pages site. Read WEBSITE-DIRECTION.md
 - Keep drop-in notes and videos compatible with the default GitHub Pages Jekyll build. Preserve links to the raw files when JavaScript is disabled.
 - Keep Finds unified. Add public entries to finds.json or use drop-in folders under clips/. Use multiple tags when an entry belongs to several categories. Preserve legacy URLs and type-specific layouts.
 - Keep Sid mounted outside the filtered results. Preserve his original 16 x 16 pixel art and use SID.md when adding behaviors or sprite frames.
+- Keep public page titles, descriptions, and canonical URLs in the HTML. Update sitemap.xml when public canonical pages change. Keep the personal identity markup grounded in approved copy and verified profile links.
 - Inspect desktop and phone previews. Exercise internal links, content discovery, and the music and clip players when affected. Keep changes reviewable. Get explicit approval before merging, pushing to production, or deploying.

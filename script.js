@@ -106,12 +106,11 @@ function enableContinuousNavigation() {
 
       if (push) history.pushState(null, "", url);
       document.title = page.title;
-      for (const name of ["description", "robots"]) {
-        const selector = `meta[name="${name}"]`;
-        const current = document.head.querySelector(selector);
-        const incoming = page.head.querySelector(selector);
-        current?.remove();
-        if (incoming) document.head.append(document.importNode(incoming, true));
+      const pageMetadata = 'link[rel="canonical"], meta[name="description"], meta[name="robots"], ' +
+        'meta[property^="og:"], meta[name^="twitter:"], script[data-site-schema]';
+      document.head.querySelectorAll(pageMetadata).forEach((tag) => tag.remove());
+      for (const tag of page.head.querySelectorAll(pageMetadata)) {
+        document.head.append(document.importNode(tag, true));
       }
       if (previousRoom) document.body.classList.remove(previousRoom);
       document.body.classList.add(nextRoom);

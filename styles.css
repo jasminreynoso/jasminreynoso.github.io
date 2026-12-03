@@ -95,6 +95,7 @@ main { flex: 1; min-inline-size: 0; padding-block-end: clamp(2.75rem, 7vw, 6rem)
   margin-block: 0.1em 0.22em;
 }
 .intro .label { color: var(--muted); }
+.home-byline { margin-block: 0.4rem 0.15rem; color: var(--muted); font: 0.875rem/1.4 var(--mono); }
 .directory-box {
   width: min(94%, 42rem);
   margin-block-start: clamp(1.45rem, 3.9vw, 4.1rem);

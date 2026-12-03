@@ -61,3 +61,9 @@ Set `playlistUrl` in `music-config.js` to a SoundCloud playlist URL. Use a playl
 On the homepage, **want some music?** starts at a random track with the dock minimized. If the browser blocks that request, use Play in the mini dock. You can also open **good sound burgers**, choose **Load SoundCloud**, and press Play. The dock uses the [official SoundCloud Widget API](https://developers.soundcloud.com/docs/api/html5-widget/) and keeps playing when minimized. Use the mini player’s Play/Pause button to control it. Music pauses when the tab is hidden or when a clip opens. Volume and mute are stored locally. The direct playlist link is available if the embed fails.
 
 After the player loads on HTTP or HTTPS, in-place navigation keeps the same player mounted. A new page load in the same tab can restore the track and position after the listener loads the player and presses Play.
+
+## Search and sharing
+
+The canonical origin is https://jasminreynoso.github.io/. When adding a public page, give it a distinct title and description, absolute canonical URL, and a sitemap entry. Keep the homepage site-name data and About page profile data aligned with the visible name and verified profile links. The secret Sid page and raw file index are excluded from search indexing. Old Clips, Inspiration, and Writing URLs point to the canonical Finds page.
+
+After deployment, verify the URL-prefix property for https://jasminreynoso.github.io/ in Google Search Console, submit `sitemap.xml`, and inspect the homepage, About, and project URLs. Record indexing and query performance there.
