@@ -1,7 +1,7 @@
 (() => {
   const categories = ["everything", "clips", "pics", "writing", "music", "books", "links", "inspiration", "misc"];
   const sizes = ["small", "medium", "wide", "full"];
-  const archive = new Map(window.archiveImages.map((item) => [item.id, item]));
+  const archive = new Map((window.archiveImages ?? []).map((item) => [item.id, item]));
   let active;
 
   function element(tag, text, className) {
