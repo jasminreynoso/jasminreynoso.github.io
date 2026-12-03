@@ -1,0 +1,17 @@
+---
+layout: null
+---
+[
+{%- assign comma = "" -%}
+{%- assign files = site.static_files | sort: "path" -%}
+{%- for file in files -%}
+  {%- assign path = file.path | remove_first: "/" -%}
+  {%- assign parts = path | split: "/" -%}
+  {%- if parts.size == 3 -%}
+    {%- if parts[0] == "notes" or parts[0] == "clips" -%}
+      {{ comma }}{{ path | jsonify }}
+      {%- assign comma = "," -%}
+    {%- endif -%}
+  {%- endif -%}
+{%- endfor -%}
+]
