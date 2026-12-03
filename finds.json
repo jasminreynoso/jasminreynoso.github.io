@@ -1,0 +1,270 @@
+[
+  {
+    "archive": "wisp",
+    "id": "wisp",
+    "type": "inspiration",
+    "tags": [
+      "pics"
+    ],
+    "size": "wide"
+  },
+  {
+    "id": "writing-index",
+    "type": "writing",
+    "size": "small",
+    "title": "sometimes i have something to say",
+    "description": "Technology, economics, society, data, whatever else.",
+    "url": "garden.html#unanswered",
+    "linkLabel": "questions in the Garden"
+  },
+  {
+    "id": "website-burgers",
+    "type": "music",
+    "size": "small",
+    "title": "website burgers",
+    "url": "https://soundcloud.com/jasmin-nimsaj-403972296/sets/website-burgers"
+  },
+  {
+    "archive": "fern",
+    "id": "fern",
+    "type": "inspiration",
+    "tags": [
+      "pics"
+    ],
+    "size": "small"
+  },
+  {
+    "id": "intuitive-chess-engine",
+    "type": "links",
+    "tags": [
+      "misc"
+    ],
+    "size": "small",
+    "title": "The intuitive chess engine",
+    "url": "laboratory.html#chess"
+  },
+  {
+    "archive": "radiolaria",
+    "id": "radiolaria",
+    "type": "inspiration",
+    "tags": [
+      "pics"
+    ],
+    "size": "wide"
+  },
+  {
+    "id": "unanswered-questions",
+    "type": "links",
+    "tags": [
+      "misc"
+    ],
+    "size": "small",
+    "title": "The unanswered questions",
+    "url": "garden.html#unanswered"
+  },
+  {
+    "archive": "plankton-plate",
+    "id": "plankton-plate",
+    "type": "inspiration",
+    "tags": [
+      "pics"
+    ],
+    "size": "medium"
+  },
+  {
+    "id": "site-changelog",
+    "type": "misc",
+    "tags": [
+      "links"
+    ],
+    "size": "small",
+    "title": "The site changelog",
+    "url": "changelog.html"
+  },
+  {
+    "archive": "walking",
+    "id": "walking",
+    "type": "inspiration",
+    "tags": [
+      "pics"
+    ],
+    "size": "small"
+  },
+  {
+    "archive": "church",
+    "id": "church",
+    "type": "pics",
+    "tags": [
+      "inspiration"
+    ],
+    "size": "small"
+  },
+  {
+    "archive": "mannequin",
+    "id": "mannequin",
+    "type": "pics",
+    "tags": [],
+    "size": "small"
+  },
+  {
+    "archive": "sand",
+    "id": "sand",
+    "type": "inspiration",
+    "tags": [
+      "pics"
+    ],
+    "size": "wide"
+  },
+  {
+    "archive": "sound-atlas",
+    "id": "sound-atlas",
+    "type": "inspiration",
+    "tags": [
+      "pics"
+    ],
+    "size": "medium"
+  },
+  {
+    "archive": "balloon",
+    "id": "balloon",
+    "type": "pics",
+    "tags": [
+      "inspiration"
+    ],
+    "size": "medium"
+  },
+  {
+    "archive": "stars",
+    "id": "stars",
+    "type": "inspiration",
+    "tags": [
+      "pics"
+    ],
+    "size": "small"
+  },
+  {
+    "archive": "forest",
+    "id": "forest",
+    "type": "inspiration",
+    "tags": [
+      "pics"
+    ],
+    "size": "medium"
+  },
+  {
+    "archive": "crystals",
+    "id": "crystals",
+    "type": "inspiration",
+    "tags": [
+      "pics"
+    ],
+    "size": "wide"
+  },
+  {
+    "archive": "winter",
+    "id": "winter",
+    "type": "pics",
+    "tags": [],
+    "size": "small"
+  },
+  {
+    "archive": "voynich",
+    "id": "voynich",
+    "type": "inspiration",
+    "tags": [
+      "pics"
+    ],
+    "size": "medium"
+  },
+  {
+    "archive": "bocklin",
+    "id": "bocklin",
+    "type": "inspiration",
+    "tags": [
+      "pics"
+    ],
+    "size": "medium"
+  },
+  {
+    "archive": "double-exposure",
+    "id": "double-exposure",
+    "type": "inspiration",
+    "tags": [
+      "pics"
+    ],
+    "size": "small"
+  },
+  {
+    "archive": "hand",
+    "id": "hand",
+    "type": "pics",
+    "tags": [
+      "inspiration"
+    ],
+    "size": "wide"
+  },
+  {
+    "archive": "birds",
+    "id": "birds",
+    "type": "inspiration",
+    "tags": [
+      "pics"
+    ],
+    "size": "medium"
+  },
+  {
+    "archive": "point-face",
+    "id": "point-face",
+    "type": "inspiration",
+    "tags": [
+      "pics"
+    ],
+    "size": "small"
+  },
+  {
+    "archive": "bear",
+    "id": "bear",
+    "type": "pics",
+    "tags": [],
+    "size": "medium"
+  },
+  {
+    "archive": "shadow",
+    "id": "shadow",
+    "type": "pics",
+    "tags": [],
+    "size": "medium"
+  },
+  {
+    "archive": "nightview",
+    "id": "nightview",
+    "type": "pics",
+    "tags": [],
+    "size": "wide"
+  },
+  {
+    "archive": "church-outside",
+    "id": "church-outside",
+    "type": "inspiration",
+    "tags": [
+      "pics"
+    ],
+    "size": "medium"
+  },
+  {
+    "archive": "sand-on-black",
+    "id": "sand-on-black",
+    "type": "inspiration",
+    "tags": [
+      "pics"
+    ],
+    "size": "medium"
+  },
+  {
+    "archive": "bear-creek",
+    "id": "bear-creek",
+    "type": "pics",
+    "tags": [],
+    "size": "small"
+  }
+]

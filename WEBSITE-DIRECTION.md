@@ -145,3 +145,7 @@ Use Jasmin’s SoundCloud playlist through the official audio widget. Configure 
 5. Preserve links, the existing stack, accessibility, and GitHub Pages compatibility. Do not fabricate projects or personal details.
 6. Preview at desktop and mobile widths, run available tests/build checks, and inspect the result visually. Fix obvious layout problems.
 7. Report what changed and any unresolved issues. Keep changes reviewable; do not deploy, merge, or push to the production branch without explicit permission.
+
+## Unified Finds
+
+Finds now holds Clips, Writing, and Inspiration alongside other media and discoveries. Use “finds” and “stuff i like”. Keep the previous section URLs as entry points to the filters. Add material through finds.json and keep Sid outside the filter and sort updates.

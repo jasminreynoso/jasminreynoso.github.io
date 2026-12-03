@@ -6,13 +6,13 @@ Use WEBSITE-DIRECTION.md for the approved site direction, together with the late
 | --- | --- | --- |
 | Home | Plain welcome, the directory, recent activity, and rotating brainworms. The Anna Atkins fern is one of the rotating archive images. | New destinations or interests when Jasmin wants to rotate them |
 | Garden | Approved unresolved questions and backlinks to related projects. Plain-text notes populate from `notes/<slug>/notes.txt`. | Notes and anything for Unfinished ideas |
-| Finds | Sid, the hidden page, Collections, and misc. | Personal finds to add |
-| Clips | Drop-in video grid, optional poster and text caption, and optional English subtitles. | Short videos and other media Jasmin has permission to publish |
+| Finds | Sid, archival images and inspiration, the existing writing index, the Website Burgers playlist, site links, and drop-in clips. | Personal finds, writing, books, and media Jasmin wants to publish |
 | Working on | Four existing projects and links to their repositories. | Updates when the projects change |
-| Writing | Approved topic line and empty archive. | Essays or other writing |
 | About | Jasmin’s approved bio, technical work, and contact details. | Résumé file or link |
 | Changelog | Approved entry names, including “added my cat to the internet”. | Entries for future changes |
 | Music | Jasmin’s Website Burgers SoundCloud playlist, set in music-config.js. | |
+
+Finds entries live in `finds.json`. The root README describes optional fields, multiple tags, and how to add media without a separate page.
 
 ## Image archive
 

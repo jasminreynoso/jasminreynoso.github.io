@@ -10,5 +10,6 @@ This is Jasmin Reynoso’s personal GitHub Pages site. Read WEBSITE-DIRECTION.md
 - Keep meaningful content accessible with JavaScript disabled. Use keyboard-accessible controls, visible focus, text contrast, and layouts that fit small viewports. Respect reduced motion.
 - Keep the music widget outside the replaced page content. Load the official SoundCloud audio widget after opt-in and preserve its native controls and branding. Pause when the dock is closed or hidden, and keep preferences local. Keep the playlist URL in music-config.js.
 - Keep drop-in notes and videos compatible with the default GitHub Pages Jekyll build. Preserve links to the raw files when JavaScript is disabled.
-- Keep Sid as an understated interaction on Finds. Preserve his original 16 x 16 pixel art and use SID.md when adding behaviors or sprite frames.
+- Keep Finds unified. Add public entries to finds.json or use drop-in folders under clips/. Use multiple tags when an entry belongs to several categories. Preserve legacy URLs and type-specific layouts.
+- Keep Sid mounted outside the filtered results. Preserve his original 16 x 16 pixel art and use SID.md when adding behaviors or sprite frames.
 - Inspect desktop and phone previews. Exercise internal links, content discovery, and the music and clip players when affected. Keep changes reviewable. Get explicit approval before merging, pushing to production, or deploying.

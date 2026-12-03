@@ -8,7 +8,7 @@
     return label[0].toUpperCase() + label.slice(1);
   }
 
-  async function getCatalog() {
+  async function loadCatalog() {
     const response = await fetch("content-index.json", { cache: "no-cache" });
     if (!response.ok) throw new Error("Content index unavailable");
     const paths = await response.json();
@@ -57,8 +57,16 @@
     return { entries, byKey };
   }
 
+  function getCatalog() {
+    catalog ??= loadCatalog().catch((error) => {
+      catalog = undefined;
+      throw error;
+    });
+    return catalog;
+  }
+
   function hrefFor(entry) {
-    return (entry.kind === "note" ? "garden.html" : "clips.html") + "#" + entry.kind + "-" + entry.slug;
+    return (entry.kind === "note" ? "garden.html" : "cabinet.html") + "#" + entry.kind + "-" + entry.slug;
   }
 
   function element(tag, className, text) {
@@ -211,12 +219,7 @@
     };
   }
 
-  function renderClip(entry, byKey, open) {
-    const article = element("article", "clip-entry");
-    article.id = "clip-" + entry.slug;
-    article.tabIndex = -1;
-    const title = element("h2", "clip-title", entry.title);
-    const poster = ["poster.webp", "poster.jpg", "poster.png"].map((name) => entry.files[name]).find(Boolean);
+  function clipButton(entry, poster, open) {
     const button = element("button", "clip-open");
     button.type = "button";
     button.setAttribute("aria-label", "Play " + entry.title);
@@ -233,34 +236,41 @@
     icon.setAttribute("aria-hidden", "true");
     button.append(icon);
     button.addEventListener("click", () => open(entry, poster, button));
-    article.append(button, title);
+    return button;
+  }
+
+  function renderClip(entry, byKey, open) {
+    const article = element("article", "clip-entry");
+    article.id = "clip-" + entry.slug;
+    article.tabIndex = -1;
+    const title = element("h2", "clip-title", entry.title);
+    const poster = ["poster.webp", "poster.jpg", "poster.png"].map((name) => entry.files[name]).find(Boolean);
+    article.append(clipButton(entry, poster, open), title);
     addBody(article, entry, byKey);
     return article;
   }
 
+  window.siteCollections = { getCatalog, clipButton, renderClip, wireDialog };
+
   window.initializeCollection = async (main) => {
     const region = main?.querySelector("[data-collection]");
     if (!region) return;
-    const kind = region.dataset.collection === "notes" ? "note" : "clip";
     const items = region.querySelector("[data-collection-items]");
     const message = region.querySelector("[data-collection-status]");
     message.hidden = false;
-    message.textContent = kind === "note" ? "Loading notes…" : "Loading clips…";
-    catalog ??= getCatalog();
+    message.textContent = "Loading notes…";
     try {
-      const { entries, byKey } = await catalog;
+      const { entries, byKey } = await getCatalog();
       if (!region.isConnected) return;
-      const relevant = entries.filter((entry) => entry.kind === kind);
-      const open = kind === "clip" ? wireDialog(region) : null;
-      items.replaceChildren(...relevant.map((entry) => kind === "note" ? renderNote(entry, byKey) : renderClip(entry, byKey, open)));
+      const relevant = entries.filter((entry) => entry.kind === "note");
+      items.replaceChildren(...relevant.map((entry) => renderNote(entry, byKey)));
       message.hidden = Boolean(relevant.length);
-      message.textContent = kind === "note" ? "buffering" : "nothing to see";
+      message.textContent = "buffering";
       const fragment = window.location.hash.slice(1);
       if (relevant.some((entry) => entry.kind + "-" + entry.slug === fragment)) {
         document.getElementById(fragment)?.scrollIntoView();
       }
     } catch {
-      catalog = undefined;
       if (!region.isConnected) return;
       message.textContent = "The collection couldn’t load. Try refreshing or ";
       const link = element("a", "", "open the file index");

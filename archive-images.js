@@ -217,6 +217,7 @@
     }
   }
 
+  window.archiveImages = entries;
   window.initializeArchivePlate = showImage;
   showImage(document);
 })();

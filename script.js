@@ -1,25 +1,33 @@
 const oldHomeLinks = {
   "#projects": "laboratory.html",
-  "#writing": "observatory.html",
+  "#writing": "cabinet.html#writing",
   "#about": "human.html",
 };
 
 const siteFolder = new URL(".", location.href);
 const staticPages = new Set([
   "", "index.html", "laboratory.html", "garden.html", "cabinet.html",
-  "observatory.html", "human.html", "clips.html", "changelog.html", "loose-scrap.html", "image-sources.html",
+  "observatory.html", "human.html", "clips.html", "inspiration.html", "changelog.html", "loose-scrap.html", "image-sources.html",
 ]);
 
 function normalizeLegacyLink(url) {
   const page = url.pathname.slice(siteFolder.pathname.length);
   const home = page === "" || page === "index.html";
+  const formerFindsPages = { "clips.html": "clips", "observatory.html": "writing", "inspiration.html": "inspiration" };
+  if (Object.hasOwn(formerFindsPages, page)) {
+    const fragment = page === "clips.html" && /^#clip-[a-z0-9-]+$/.test(url.hash) ?
+      url.hash : "#" + formerFindsPages[page];
+    return new URL("cabinet.html" + fragment, siteFolder);
+  }
   return home && Object.hasOwn(oldHomeLinks, url.hash)
     ? new URL(oldHomeLinks[url.hash], siteFolder)
     : url;
 }
 
 function initializePage() {
-  window.initializeCollection?.(document.querySelector("main"));
+  const main = document.querySelector("main");
+  window.initializeCollection?.(main);
+  window.initializeFinds?.(main);
   window.initializeArchivePlate?.(document);
   const rabbitLinks = document.querySelectorAll("[data-rabbit-trigger]");
   const destinations = [...document.querySelectorAll("[data-rabbit]:not([aria-current])")];

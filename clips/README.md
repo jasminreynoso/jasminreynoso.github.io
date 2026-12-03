@@ -1,4 +1,4 @@
-# Add a clip
+# Add a clip to Finds
 
 Create a lowercase hyphenated folder for each clip. Drop in `video.mp4` (H.264 video with AAC audio is a widely supported choice) or `video.webm`. For example, use `clips/my-video/video.mp4`.
 

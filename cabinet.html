@@ -4,13 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="stuff i like">
-  <title>Finds · Jasmin Reynoso</title>
+  <title>finds · Jasmin Reynoso</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="icon" href="favicon.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180">
   <link rel="stylesheet" href="styles.css">
   <script src="archive-images.js" defer></script>
   <script src="collections.js" defer></script>
+  <script src="finds.js" defer></script>
   <script src="sid-frames.js" defer></script>
   <script src="sid-behavior.js" defer></script>
   <script src="sid.js" defer></script>
@@ -28,8 +29,6 @@
           <li><a href="laboratory.html" data-rabbit>Working on</a></li>
           <li><a href="garden.html" data-rabbit>Garden</a></li>
           <li><a href="cabinet.html" aria-current="page" data-rabbit>Finds</a></li>
-          <li><a href="clips.html" data-rabbit>Clips</a></li>
-          <li><a href="observatory.html" data-rabbit>Writing</a></li>
           <li><a href="human.html" data-rabbit>About</a></li>
         </ul>
       </nav>
@@ -39,7 +38,7 @@
       <main id="top" tabindex="-1">
         <header class="room-heading">
           <p class="label"><a href="index.html">Home</a> / Finds</p>
-          <h1>Finds</h1>
+          <h1>finds</h1>
           <p class="room-lede">stuff i like</p>
 
           <figure class="archive-plate" data-archive-plate>
@@ -47,8 +46,29 @@
             <figcaption class="label"><a href="image-sources.html#bear-creek" data-archive-credit aria-label="Image source for Brown Bear in Creek">source</a></figcaption>
           </figure>
         </header>
-        <div class="room-content">
-          <div class="room-layout">
+        <section class="finds" id="collection" data-finds aria-labelledby="find-collection-title">
+          <h2 class="sr-only" id="find-collection-title">collection</h2>
+          <div class="find-toolbar" data-finds-toolbar hidden>
+            <div class="find-filters" role="group" aria-label="Finds categories">
+              <button type="button" id="everything" data-find-filter="everything" aria-pressed="true">everything</button>
+              <button type="button" id="clips" data-find-filter="clips" aria-pressed="false">clips</button>
+              <button type="button" id="pics" data-find-filter="pics" aria-pressed="false">pics</button>
+              <button type="button" id="writing" data-find-filter="writing" aria-pressed="false">writing</button>
+              <button type="button" id="music" data-find-filter="music" aria-pressed="false">music</button>
+              <button type="button" id="books" data-find-filter="books" aria-pressed="false">books</button>
+              <button type="button" id="links" data-find-filter="links" aria-pressed="false">links</button>
+              <button type="button" id="inspiration" data-find-filter="inspiration" aria-pressed="false">inspiration</button>
+              <button type="button" id="misc" data-find-filter="misc" aria-pressed="false">misc</button>
+            </div>
+            <label class="find-sort">sort
+              <select>
+                <option value="newest">newest</option>
+                <option value="oldest">oldest</option>
+                <option value="random">random</option>
+              </select>
+            </label>
+          </div>
+          <div class="find-resident">
             <section class="cabinet-cat" id="sid">
               <h2>sid</h2>
               <p>my son. i gave birth to him.</p>
@@ -73,21 +93,27 @@
                 <span class="sid-sprite sid-drag" data-sid-drag hidden aria-hidden="true"></span>
               </div>
             </section>
-            <aside class="side-module">
-              <h2>Collections</h2>
-              <p><a href="clips.html">Browse short videos</a></p>
-              <p>i'll get to it</p>
-            </aside>
           </div>
-          <section id="rabbit-index" class="side-trails">
-            <h2>misc</h2>
-            <ul>
-              <li><a href="laboratory.html#chess">The intuitive chess engine</a></li>
-              <li><a href="garden.html#unanswered">The unanswered questions</a></li>
-              <li><a href="changelog.html">The site changelog</a></li>
-            </ul>
-          </section>
-        </div>
+          <p class="find-status" data-finds-status role="status"></p>
+          <div class="find-fallback" data-finds-fallback>
+            <p>sometimes i have something to say</p>
+            <p>Technology, economics, society, data, whatever else.</p>
+            <p><a href="image-sources.html">image archive</a> · <a href="content-files.html#clips">video files</a> · <a href="garden.html#unanswered">questions in the Garden</a></p>
+          </div>
+          <div class="find-grid" data-finds-items></div>
+          <dialog class="clip-dialog" aria-labelledby="clip-dialog-title">
+            <div class="clip-bar">
+              <h2 id="clip-dialog-title"></h2>
+              <button type="button" data-clip-fullscreen>Fullscreen</button>
+              <button type="button" data-clip-close autofocus>Close</button>
+            </div>
+            <video controls playsinline preload="metadata"></video>
+            <div class="clip-video-info">
+              <p data-clip-message role="status" hidden></p>
+              <a data-clip-file>Open video file</a>
+            </div>
+          </dialog>
+        </section>
       </main>
       <footer class="site-footer">
         <p>jasmin was here</p>
