@@ -16,10 +16,9 @@
   widget.setAttribute("aria-label", "Music");
   widget.innerHTML = `
     <div class="music-header">
-      <button class="music-toggle" type="button" aria-label="good sound burgers" aria-expanded="false" aria-controls="music-panel">
+      <button class="music-toggle" type="button" aria-expanded="false" aria-controls="music-panel">
         <span class="music-record" aria-hidden="true"></span>
-        <span class="music-short-name" aria-hidden="true">music</span>
-        <span class="music-full-name" aria-hidden="true">good sound burgers</span>
+        <span>good sound burgers</span>
         <span class="music-toggle-mark" aria-hidden="true"></span>
       </button>
       <button class="music-quick-play" type="button" aria-label="Play music" hidden>▶</button>
@@ -303,6 +302,13 @@
     if (event.key === "Escape" && !panel.hidden) toggle.click();
   });
   load.addEventListener("click", connect);
+  document.addEventListener("click", (event) => {
+    if (!event.target.closest("[data-music-invite]")) return;
+    if (panel.hidden) toggle.click();
+    const next = ready ? play : playlist ? load : toggle;
+    next.focus({ preventScroll: true });
+    if (!ready) connect();
+  });
   quickPlay.addEventListener("click", togglePlayback);
   controls.addEventListener("click", (event) => {
     const action = event.target.closest("button")?.dataset.musicAction;

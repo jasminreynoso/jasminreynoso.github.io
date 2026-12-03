@@ -210,10 +210,21 @@ main { flex: 1; min-inline-size: 0; padding-block-end: clamp(2.75rem, 7vw, 6rem)
   font: 400 0.75rem/1.35 var(--mono);
 }
 .music.is-open { width: min(20rem, calc(100% - 1.4rem)); }
+.music-invite { display: none; }
+.has-music .music-invite {
+  display: block;
+  margin-block-start: 0.2rem;
+  padding: 0.25rem 0;
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+  font: 0.8125rem/1.4 var(--mono);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
 .music-header { display: flex; }
 .music-toggle { display: flex; gap: 0.38rem; align-items: center; flex: 1; min-block-size: 1.85rem; padding: 0.2rem 0.45rem; border: 0; text-align: left; }
-.music-full-name, .music.is-open .music-short-name, .music.is-open .music-quick-play { display: none; }
-.music.is-open .music-full-name { display: inline; }
+.music.is-open .music-quick-play { display: none; }
 .music-toggle-mark { margin-inline-start: auto; }
 .music-record { width: 0.75rem; height: 0.75rem; background: #4a5541; border: 1px solid #313728; border-radius: 50%; display: grid; place-items: center; }
 .music-record::after { content: ""; width: 0.26rem; height: 0.26rem; border-radius: 50%; background: #dbe0cd; }

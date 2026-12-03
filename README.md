@@ -58,6 +58,6 @@ Drop-in folders under `clips/` still appear automatically in Finds. To tag or re
 
 Set `playlistUrl` in `music-config.js` to a SoundCloud playlist URL. Use a playlist that visitors can open and play through SoundCloud’s embedded player. No API key or backend is needed.
 
-Open **music**, choose **Load SoundCloud**, then press Play. The dock uses the [official SoundCloud Widget API](https://developers.soundcloud.com/docs/api/html5-widget/) and keeps playing when minimized. Use the mini player’s Play/Pause button to control it. Music pauses when the tab is hidden or when a clip opens. Volume and mute are stored locally. The direct playlist link is available if the embed fails.
+On the homepage, **want some music?** opens and loads the player. You can also open **good sound burgers** and choose **Load SoundCloud**. Playback starts when you press Play. The dock uses the [official SoundCloud Widget API](https://developers.soundcloud.com/docs/api/html5-widget/) and keeps playing when minimized. Use the mini player’s Play/Pause button to control it. Music pauses when the tab is hidden or when a clip opens. Volume and mute are stored locally. The direct playlist link is available if the embed fails.
 
 After the player loads on HTTP or HTTPS, in-place navigation keeps the same player mounted. A new page load in the same tab can restore the track and position after the listener loads the player and presses Play.
