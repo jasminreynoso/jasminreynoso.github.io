@@ -134,7 +134,7 @@ Use sparingly where it works visually. Do not use all these phrases at once or t
 
 Keep `good sound burgers` small, calm, and fixed to the bottom-right; use understated controls for play/pause, previous, next, and mute. A tiny record or musical mark is enough. Avoid a large retro dashboard or distracting visualizer.
 
-Use Jasmin’s SoundCloud playlist through the official audio widget. Configure its URL in music-config.js. Start paused, load the embed on opt-in, pause it when the dock is collapsed or the tab is hidden, and keep the dock small on mobile.
+Use Jasmin’s SoundCloud playlist through the official audio widget. Configure its URL in music-config.js. Start paused, load the embed on opt-in, keep playback running when the dock is minimized and pause it when the tab is hidden, and keep the dock small on mobile.
 
 ## Codex implementation instructions
 

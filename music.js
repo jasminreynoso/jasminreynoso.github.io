@@ -15,11 +15,15 @@
   widget.className = "music";
   widget.setAttribute("aria-label", "Music");
   widget.innerHTML = `
-    <button class="music-toggle" type="button" aria-expanded="false" aria-controls="music-panel">
-      <span class="music-record" aria-hidden="true"></span>
-      <span>good sound burgers</span>
-      <span class="music-toggle-mark" aria-hidden="true"></span>
-    </button>
+    <div class="music-header">
+      <button class="music-toggle" type="button" aria-label="good sound burgers" aria-expanded="false" aria-controls="music-panel">
+        <span class="music-record" aria-hidden="true"></span>
+        <span class="music-short-name" aria-hidden="true">music</span>
+        <span class="music-full-name" aria-hidden="true">good sound burgers</span>
+        <span class="music-toggle-mark" aria-hidden="true"></span>
+      </button>
+      <button class="music-quick-play" type="button" aria-label="Play music" hidden>▶</button>
+    </div>
     <div class="music-panel" id="music-panel" hidden>
       <p class="music-status" role="status" hidden></p>
       <div class="music-start">
@@ -52,6 +56,7 @@
 
   const query = (selector) => widget.querySelector(selector);
   const toggle = query(".music-toggle");
+  const quickPlay = query(".music-quick-play");
   const panel = query(".music-panel");
   const status = query(".music-status");
   const start = query(".music-start");
@@ -142,10 +147,18 @@
   function setPlaying(value) {
     playing = value;
     play.textContent = value ? "Pause" : "Play";
+    quickPlay.textContent = value ? "Ⅱ" : "▶";
+    quickPlay.setAttribute("aria-label", value ? "Pause music" : "Play music");
   }
 
   function pause() {
     if (ready) player.pause();
+  }
+
+  function togglePlayback() {
+    if (!ready) return;
+    if (playing) pause();
+    else player.play();
   }
 
   function failed() {
@@ -210,6 +223,8 @@
         clearTimeout(timeout);
         if (ready) return;
         ready = true;
+        widget.setAttribute("data-music-ready", "");
+        quickPlay.hidden = false;
         applyPreferences();
         updateTrack();
         const returnFocus = document.activeElement === load;
@@ -229,7 +244,7 @@
         say("This track couldn’t play here. Try Next or open the playlist on SoundCloud.");
       });
       player.bind(events.PLAY, () => {
-        if (panel.hidden || document.hidden) {
+        if (document.hidden) {
           pause();
           return;
         }
@@ -278,10 +293,7 @@
 
   toggle.addEventListener("click", () => {
     const opening = panel.hidden;
-    if (!opening) {
-      pause();
-      toggle.focus();
-    }
+    if (!opening) toggle.focus();
     panel.hidden = !opening;
     widget.classList.toggle("is-open", opening);
     toggle.setAttribute("aria-expanded", String(opening));
@@ -291,6 +303,7 @@
     if (event.key === "Escape" && !panel.hidden) toggle.click();
   });
   load.addEventListener("click", connect);
+  quickPlay.addEventListener("click", togglePlayback);
   controls.addEventListener("click", (event) => {
     const action = event.target.closest("button")?.dataset.musicAction;
     if (!ready || !action) return;
@@ -301,10 +314,7 @@
     }
     if (action === "previous") player.prev();
     if (action === "next") player.next();
-    if (action === "play") {
-      if (playing) pause();
-      else player.play();
-    }
+    if (action === "play") togglePlayback();
   });
   volume.addEventListener("input", () => {
     savedVolume = Number(volume.value);

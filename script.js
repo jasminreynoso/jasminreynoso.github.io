@@ -135,7 +135,7 @@ function enableContinuousNavigation() {
 
   document.addEventListener("click", (event) => {
     if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey ||
-        event.shiftKey || event.altKey || !document.querySelector('.music-toggle[aria-expanded="true"]')) return;
+        event.shiftKey || event.altKey || !document.querySelector(".music.is-open, .music[data-music-ready]")) return;
     const link = event.target.closest("a[href]");
     if (!link || link.target || link.hasAttribute("download")) return;
 

@@ -26,4 +26,4 @@ Use real photographs, historical illustrations, scans, and documented experiment
 
 ## Music and clips
 
-Keep good sound burgers quiet and compact, with a small record mark, a single border, and controls revealed on expansion. Use the compact SoundCloud audio embed with native controls and branding. Keep clips in Finds varied and quiet until Play, with a visible play affordance on touch and on keyboard focus. Use native captions and video controls and retain the full-pane fallback for restricted preview browsers.
+Keep good sound burgers quiet and compact, with a small record mark, a single border, and Play/Pause in the minimized row. Reveal the playlist and detailed controls on expansion. Use the compact SoundCloud audio embed with native controls and branding. Keep clips in Finds varied and quiet until Play, with a visible play affordance on touch and on keyboard focus. Use native captions and video controls and retain the full-pane fallback for restricted preview browsers.
