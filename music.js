@@ -72,8 +72,11 @@
 
   const preferenceKey = "good-sound-burgers:preferences";
   const resumeKey = `good-sound-burgers:soundcloud:${playlist}`;
+  const randomTrackKey = resumeKey + ":last-random-start";
   const preferences = readStorage("localStorage", preferenceKey) ?? {};
   const resume = readStorage("sessionStorage", resumeKey);
+  let resumePosition = Number.isFinite(resume?.position) && resume.position > 0 ? resume.position : 0;
+  let lastRandomTrack = readStorage("localStorage", randomTrackKey);
   let savedVolume = Number.isFinite(preferences.volume) ? Math.min(100, Math.max(0, preferences.volume)) : 50;
   let muted = preferences.muted === true;
   let player;
@@ -81,6 +84,8 @@
   let playing = false;
   let loading = false;
   let playOnReady = false;
+  let pickingTrack = false;
+  let randomStartTimer;
   let index = 0;
   let duration = 0;
   let lastSaved = 0;
@@ -152,6 +157,7 @@
   }
 
   function pause() {
+    finishRandomStart();
     if (ready) player.pause();
   }
 
@@ -159,6 +165,55 @@
     if (!ready) return;
     if (playing) pause();
     else player.play();
+  }
+
+  function finishRandomStart() {
+    clearTimeout(randomStartTimer);
+    pickingTrack = false;
+  }
+
+  function playRandomTrack() {
+    if (playing || pickingTrack || document.hidden) return;
+    pickingTrack = true;
+    resumePosition = 0;
+    randomStartTimer = setTimeout(finishRandomStart, 5000);
+    player.getSounds((sounds) => {
+      if (!pickingTrack || playing || document.hidden) return;
+      const candidates = (Array.isArray(sounds) ? sounds : []).flatMap((sound, trackIndex) =>
+        sound && sound.streamable !== false && sound.embeddable_by !== "none" ? [trackIndex] : []
+      );
+      const attempted = new Set();
+      const previous = lastRandomTrack;
+
+      function tryTrack() {
+        if (!pickingTrack || playing || document.hidden) return;
+        clearTimeout(randomStartTimer);
+        const remaining = candidates.filter((candidate) => !attempted.has(candidate));
+        if (!remaining.length || attempted.size >= 3) {
+          finishRandomStart();
+          if (!attempted.size) player.play();
+          return;
+        }
+        const different = remaining.filter((candidate) => candidate !== previous);
+        const choices = different.length ? different : remaining;
+        const choice = choices[Math.floor(Math.random() * choices.length)];
+        attempted.add(choice);
+        lastRandomTrack = choice;
+        saveStorage("localStorage", randomTrackKey, choice);
+        randomStartTimer = setTimeout(tryTrack, 4500);
+        player.load(playlist, {
+          auto_play: true,
+          show_artwork: false,
+          start_track: choice,
+          callback: () => {
+            applyPreferences();
+            updateTrack();
+          },
+        });
+      }
+
+      tryTrack();
+    });
   }
 
   function failed() {
@@ -199,10 +254,9 @@
   function mount() {
     const url = new URL("https://w.soundcloud.com/player/");
     const resumeIndex = Number.isInteger(resume?.index) && resume.index >= 0 ? resume.index : 0;
-    let resumePosition = Number.isFinite(resume?.position) && resume.position > 0 ? resume.position : 0;
     url.search = new URLSearchParams({
       url: playlist,
-      auto_play: String(playOnReady),
+      auto_play: "false",
       color: "#586647",
       show_artwork: "false",
       start_track: String(resumeIndex),
@@ -232,7 +286,7 @@
         controls.hidden = false;
         say();
         if (returnFocus) play.focus({ preventScroll: true });
-        if (playOnReady && !playing && !document.hidden) player.play();
+        if (playOnReady) playRandomTrack();
         playOnReady = false;
         resolve();
       });
@@ -250,6 +304,7 @@
           pause();
           return;
         }
+        finishRandomStart();
         setPlaying(true);
         say();
         updateTrack();
@@ -318,7 +373,7 @@
     }
     if (!panel.hidden) toggle.click();
     if (ready) {
-      if (!playing) player.play();
+      playRandomTrack();
       return;
     }
     playOnReady = true;
