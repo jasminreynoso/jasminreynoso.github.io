@@ -80,6 +80,7 @@
   let ready = false;
   let playing = false;
   let loading = false;
+  let playOnReady = false;
   let index = 0;
   let duration = 0;
   let lastSaved = 0;
@@ -201,7 +202,7 @@
     let resumePosition = Number.isFinite(resume?.position) && resume.position > 0 ? resume.position : 0;
     url.search = new URLSearchParams({
       url: playlist,
-      auto_play: "false",
+      auto_play: String(playOnReady),
       color: "#586647",
       show_artwork: "false",
       start_track: String(resumeIndex),
@@ -231,6 +232,8 @@
         controls.hidden = false;
         say();
         if (returnFocus) play.focus({ preventScroll: true });
+        if (playOnReady && !playing && !document.hidden) player.play();
+        playOnReady = false;
         resolve();
       });
       player.bind(events.ERROR, () => {
@@ -276,16 +279,20 @@
   async function connect() {
     if (!playlist || loading || ready) return;
     loading = true;
+    widget.setAttribute("aria-busy", "true");
     load.setAttribute("aria-disabled", "true");
     say("Loading SoundCloud…");
     try {
       await loadAPI();
-      if (!panel.hidden) await mount();
+      if (!panel.hidden || playOnReady) await mount();
       else say();
     } catch {
+      if (playOnReady && panel.hidden) toggle.click();
+      playOnReady = false;
       failed();
     } finally {
       loading = false;
+      widget.removeAttribute("aria-busy");
       load.removeAttribute("aria-disabled");
     }
   }
@@ -304,10 +311,18 @@
   load.addEventListener("click", connect);
   document.addEventListener("click", (event) => {
     if (!event.target.closest("[data-music-invite]")) return;
-    if (panel.hidden) toggle.click();
-    const next = ready ? play : playlist ? load : toggle;
-    next.focus({ preventScroll: true });
-    if (!ready) connect();
+    if (!playlist) {
+      if (panel.hidden) toggle.click();
+      toggle.focus({ preventScroll: true });
+      return;
+    }
+    if (!panel.hidden) toggle.click();
+    if (ready) {
+      if (!playing) player.play();
+      return;
+    }
+    playOnReady = true;
+    connect();
   });
   quickPlay.addEventListener("click", togglePlayback);
   controls.addEventListener("click", (event) => {

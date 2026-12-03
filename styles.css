@@ -229,6 +229,7 @@ main { flex: 1; min-inline-size: 0; padding-block-end: clamp(2.75rem, 7vw, 6rem)
 .music-record { width: 0.75rem; height: 0.75rem; background: #4a5541; border: 1px solid #313728; border-radius: 50%; display: grid; place-items: center; }
 .music-record::after { content: ""; width: 0.26rem; height: 0.26rem; border-radius: 50%; background: #dbe0cd; }
 .music-toggle-mark::after { content: "+"; }
+.music[aria-busy="true"]:not(.is-open) .music-toggle-mark::after { content: "…"; }
 .music-toggle[aria-expanded="true"] .music-toggle-mark::after { content: "−"; }
 .music-panel { padding: 0.5rem; border-block-start: 1px solid #646a58; max-block-size: calc(100vh - 4.2rem); max-block-size: calc(100dvh - 4.2rem); overflow: auto; }
 .music-embed { margin-block: 0 0.35rem; }
